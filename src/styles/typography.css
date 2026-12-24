@@ -1,19 +1,46 @@
 @plugin "@tailwindcss/typography";
 
 @layer base {
-  /* ===== Override default Tailwind Typography styles ===== */
+  /* ===== LiveNotes-inspired prose overrides ===== */
   .app-prose {
     @apply prose;
 
+    font-size: 14.5px;
+    line-height: 1.92;
+    color: var(--foreground);
+
     h1,
-    h2,
     h3,
     h4,
     th {
-      @apply text-foreground mb-3;
+      @apply text-ink-strong;
     }
 
-    p,
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.2px;
+      color: var(--ink-strong);
+      margin: 30px 0 13px;
+      padding-left: 12px;
+      border-left: 3.5px solid var(--accent-line);
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 1.7em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 13px;
+      color: var(--foreground);
+      line-height: 1.92;
+    }
+
     strong,
     ol,
     ul,
@@ -23,24 +50,50 @@
       @apply text-foreground;
     }
 
+    strong {
+      color: var(--ink-strong);
+      font-weight: 700;
+    }
+
     a {
-      @apply text-foreground hover:text-accent wrap-break-word decoration-dashed underline-offset-4 focus-visible:no-underline;
+      @apply text-accent wrap-break-word;
+      text-decoration-line: underline;
+      text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      text-underline-offset: 4px;
+      transition:
+        color 0.15s,
+        text-decoration-color 0.15s;
+
+      &:hover {
+        color: var(--accent);
+        text-decoration-color: var(--accent);
+      }
+    }
+
+    ul,
+    ol {
+      margin-top: 6px;
+      margin-bottom: 14px;
+      padding-left: 1.4em;
+    }
+
+    li {
+      @apply marker:text-accent;
+      margin-bottom: 4px;
     }
 
     ul {
       @apply overflow-x-clip;
     }
 
-    li {
-      @apply marker:text-accent;
-    }
-
     hr {
       @apply border-border;
+      margin: 28px 0;
     }
 
     img {
       @apply border-border mx-auto border;
+      border-radius: 10px;
     }
 
     img[role="button"] {
@@ -52,17 +105,26 @@
     }
 
     figcaption {
-      @apply opacity-75;
+      font-size: 12.5px;
+      color: var(--muted-foreground);
+      opacity: 1;
+      text-align: center;
     }
 
     table {
+      font-size: 13.5px;
+      line-height: 1.7;
+
       th,
       td {
-        @apply border-border border p-2;
+        @apply border-border border px-3 py-2;
       }
 
       th {
-        @apply py-1.5;
+        background-color: var(--paper-soft);
+        color: var(--ink-strong);
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
       }
 
       th[align="center"],
@@ -82,15 +144,55 @@
     }
 
     code {
-      @apply bg-muted/75 text-foreground rounded p-1 font-mono wrap-break-word before:content-none after:content-none;
+      @apply font-mono wrap-break-word before:content-none after:content-none;
+      background-color: var(--code-bg);
+      color: var(--ink-strong);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.86em;
+    }
+
+    pre {
+      font-size: 13px;
+      line-height: 1.7;
+      border-radius: 10px;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      margin: 18px 0;
+      @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
     }
 
     .astro-code code {
       @apply flex-[1_0_100%] bg-inherit p-0;
+      border: 0;
+      font-size: inherit;
+      color: inherit;
     }
 
     blockquote {
-      @apply border-s-accent/80 wrap-break-word opacity-80;
+      margin: 18px 0;
+      padding: 10px 16px;
+      background-color: var(--paper-soft);
+      border-left: 3px solid var(--accent-line);
+      border-radius: 0 8px 8px 0;
+      opacity: 1;
+
+      p {
+        color: var(--muted-foreground);
+        font-style: normal;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    /* Callout blocks: soften corners and border to match paper feel */
+    [data-callout] {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--paper-soft);
     }
 
     details:not(.callout) {
@@ -101,14 +203,18 @@
       @apply focus-visible:outline-accent focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-dashed;
     }
 
-    pre {
-      @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
+    /* Heading anchor links appended by script */
+    .heading-link {
+      color: var(--accent);
+      margin-left: 0.4rem;
+      font-weight: 400;
     }
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
-    @apply outline-border flex border bg-(--shiki-light-bg) font-mono text-(--shiki-light) [&_span]:text-(--shiki-light);
+    @apply border-border flex border font-mono text-(--shiki-light) [&_span]:text-(--shiki-light);
+    background-color: var(--code-bg);
   }
 
   html[data-theme="dark"] .astro-code {
@@ -116,7 +222,6 @@
   }
 
   /* Styles for Shiki transformers */
-  /* https://shiki.style/packages/transformers */
   .astro-code {
     .line.diff.add {
       @apply relative inline-block w-full bg-green-400/20 before:absolute before:-left-3 before:text-green-500 before:content-['+'];

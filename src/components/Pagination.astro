@@ -18,28 +18,42 @@ const t = useTranslations(Astro.currentLocale);
 {
   page.lastPage > 1 && (
     <nav
-      class="mt-auto mb-8 flex justify-center gap-4"
+      class="mt-auto mb-10 flex items-center justify-center gap-4 text-[13px]"
       role="navigation"
       aria-label="Pagination Navigation"
     >
       <LinkButton
         disabled={!page.url.prev}
         href={page.url.prev as string}
-        class:list={["select-none", { "opacity-50": !page.url.prev }]}
+        class:list={[
+          "border-border bg-paper hover:border-accent hover:text-accent shadow-paper rounded-lg border px-3.5 py-1.5 transition-colors select-none",
+          {
+            "hover:border-border hover:text-foreground opacity-40":
+              !page.url.prev,
+          },
+        ]}
         aria-label={t.a11y.goToPreviousPage}
       >
-        <IconArrowLeft class="inline-block rtl:rotate-180" />
+        <IconArrowLeft class="inline-block size-4 rtl:rotate-180" />
         {t.pagination.prev}
       </LinkButton>
-      {page.currentPage} / {page.lastPage}
+      <span class="text-muted-foreground text-xs tabular-nums">
+        {page.currentPage} / {page.lastPage}
+      </span>
       <LinkButton
         disabled={!page.url.next}
         href={page.url.next as string}
-        class:list={["select-none", { "opacity-50": !page.url.next }]}
+        class:list={[
+          "border-border bg-paper hover:border-accent hover:text-accent shadow-paper rounded-lg border px-3.5 py-1.5 transition-colors select-none",
+          {
+            "hover:border-border hover:text-foreground opacity-40":
+              !page.url.next,
+          },
+        ]}
         aria-label={t.a11y.goToNextPage}
       >
         {t.pagination.next}
-        <IconArrowRight class="inline-block rtl:rotate-180" />
+        <IconArrowRight class="inline-block size-4 rtl:rotate-180" />
       </LinkButton>
     </nav>
   )

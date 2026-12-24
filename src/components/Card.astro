@@ -17,35 +17,43 @@ const { title, description, category, ...props } = data;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const categoryEntry = category
-  ? CATEGORIES.find(c => c.slug === category)
+  ? CATEGORIES.find((c) => c.slug === category)
   : undefined;
 ---
 
-<li class="border-border group border-b py-5 last:border-b-0">
-  <a
-    href={getPostUrl(id, filePath, locale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 group-hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
-  >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
-  </a>
-  <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-    <Datetime {...props} />
+<li
+  class="group border-border bg-paper shadow-paper hover:border-accent/35 hover:shadow-paper-hover rounded-[15px] border p-5 transition-all duration-150 sm:p-6"
+>
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
     {
       categoryEntry && (
         <a
           href={getRelativeLocaleUrl(locale, categoryEntry.slug)}
-          class="border-border text-muted-foreground hover:text-accent hover:border-accent rounded-md border px-2 py-0.5 text-xs transition-colors"
+          class="bg-accent-soft text-accent rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-all hover:brightness-95"
         >
           {categoryEntry.name}
         </a>
       )
     }
+    <Datetime
+      {...props}
+      class="[&_span]:text-xs [&_svg]:size-4 [&_svg]:min-w-4 [&_time]:text-xs"
+    />
   </div>
-  <p class="mt-2 line-clamp-2">{description}</p>
+  <a
+    href={getPostUrl(id, filePath, locale)}
+    class="mt-2.5 block focus-visible:no-underline"
+  >
+    <Heading
+      transition:name={toTransitionName(id)}
+      class="text-ink-strong group-hover:text-accent text-[17px] leading-snug font-bold transition-colors sm:text-lg"
+    >
+      {title}
+    </Heading>
+  </a>
+  <p
+    class="text-muted-foreground mt-2 line-clamp-2 text-[13.5px] leading-[1.75]"
+  >
+    {description}
+  </p>
 </li>

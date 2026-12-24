@@ -8,8 +8,13 @@
 @layer base {
   * {
     @apply border-border outline-accent/75;
-    scrollbar-width: auto;
-    scrollbar-color: var(--color-muted) transparent;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+  body {
+    font-size: 15px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
   }
   a,
   button,
@@ -23,17 +28,26 @@
 }
 
 @utility max-w-app {
-  @apply max-w-3xl;
+  @apply max-w-[740px];
 }
 
 @utility app-layout {
-  @apply max-w-app mx-auto w-full px-4;
+  @apply max-w-app mx-auto w-full px-4 sm:px-6;
 }
 
 @utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply text-accent! font-semibold;
 }
 
 :target {
-  scroll-margin-block: 1rem;
+  scroll-margin-block: 5rem;
+}
+
+/* Shared paper-card shadow helpers */
+.shadow-paper {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-paper-hover {
+  box-shadow: var(--shadow-card-hover);
 }

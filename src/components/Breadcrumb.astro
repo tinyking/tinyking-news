@@ -31,7 +31,7 @@ const navLabels: Record<string, string> = {
   about: t.nav.about,
   archives: t.nav.archives,
   search: t.nav.search,
-  ...Object.fromEntries(CATEGORIES.map(c => [c.slug, c.name])),
+  ...Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name])),
 };
 
 // if breadcrumb is Home > Posts > [page] <etc>
@@ -40,7 +40,7 @@ if (breadcrumbList[0] === "posts") {
   breadcrumbList.splice(
     0,
     2,
-    `${t.nav.posts} (${t.pagination.page.toLowerCase()} ${breadcrumbList[1] || 1})`
+    `${t.nav.posts} (${t.pagination.page.toLowerCase()} ${breadcrumbList[1] || 1})`,
   );
 }
 
@@ -54,14 +54,14 @@ if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
       Number(breadcrumbList[2]) === 1
         ? ""
         : `(${t.pagination.page.toLowerCase()} ${breadcrumbList[2]})`
-    }`
+    }`,
   );
 }
 ---
 
 <nav class="app-layout mt-8 mb-1" aria-label="breadcrumb">
   <ul
-    class="flex flex-wrap items-center gap-x-1 font-light [&>li:not(:last-child)>a]:hover:opacity-100"
+    class="text-muted-foreground [&>li:not(:last-child)>a]:hover:text-accent flex flex-wrap items-center gap-x-1 text-xs font-light [&>li:not(:last-child)>a]:hover:opacity-100"
   >
     <li class="flex items-center gap-x-1">
       <a href={getRelativeLocaleUrl(locale, "")} class="opacity-80">
@@ -93,7 +93,7 @@ if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
               &raquo;
             </span>
           </li>
-        )
+        ),
       )
     }
   </ul>

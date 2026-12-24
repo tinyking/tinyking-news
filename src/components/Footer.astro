@@ -32,14 +32,15 @@ const footerLinks = [
   {...attrs}
 >
   <div
-    class="border-border flex flex-col items-center gap-2 border-t py-6 sm:py-4"
+    class="border-border text-muted-foreground flex flex-col items-center gap-2 border-t py-8 text-xs sm:py-6"
   >
     <Socials />
     <p class="whitespace-nowrap">
-      &#169; {currentYear} {config.site.title} · 原创内容，转载请注明出处
+      &#169; {currentYear}
+      {config.site.title} · 原创内容，转载请注明出处
     </p>
     <nav aria-label="页脚导航">
-      <ul class="flex items-center gap-x-3 text-sm">
+      <ul class="flex items-center gap-x-3 text-xs">
         {
           footerLinks.map(({ label, href }, index) => (
             <>

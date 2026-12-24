@@ -17,10 +17,10 @@ const t = useTranslations(Astro.currentLocale);
   <button
     data-button="back-to-top"
     class:list={[
-      "group bg-background relative px-2 py-1",
-      "size-14 rounded-full shadow-xl",
-      "md:h-8 md:w-fit md:rounded-md md:shadow-none md:focus-visible:rounded-none",
-      "md:bg-background/35 md:bg-clip-padding md:backdrop-blur-lg",
+      "group bg-paper text-foreground border-border relative border px-2 py-1",
+      "shadow-paper size-14 rounded-full",
+      "md:h-8 md:w-fit md:rounded-lg md:shadow-none md:focus-visible:rounded-lg",
+      "md:bg-paper/80 md:bg-clip-padding md:backdrop-blur-lg",
     ]}
   >
     <span
@@ -58,7 +58,7 @@ const t = useTranslations(Astro.currentLocale);
 
       progressIndicator.style.setProperty(
         "background-image",
-        `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`
+        `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`,
       );
 
       const isVisible = scrollTop / scrollTotal > 0.3;

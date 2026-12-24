@@ -33,7 +33,7 @@ const {
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
 const rssHref = getRelativeLocaleUrl(
   Astro.currentLocale ?? config.site.lang,
-  "rss.xml"
+  "rss.xml",
 );
 ---
 
@@ -56,6 +56,7 @@ const rssHref = getRelativeLocaleUrl(
       cssVariable="--font-google-sans-code"
       preload={[{ subset: "latin", weight: 400, style: "normal" }]}
     />
+    <Font cssVariable="--font-noto-sans-sc" />
 
     <!-- Primary meta -->
     <title>{title}</title>
@@ -150,7 +151,7 @@ const rssHref = getRelativeLocaleUrl(
       (function () {
         const stored = localStorage.getItem("theme");
         const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
+          "(prefers-color-scheme: dark)",
         ).matches;
         const theme = stored ?? (prefersDark ? "dark" : "light");
         const root = document.firstElementChild;
@@ -164,7 +165,7 @@ const rssHref = getRelativeLocaleUrl(
     <ClientRouter />
   </head>
   <body
-    class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
+    class="bg-background font-app text-foreground dark:selection:bg-accent/30 dark:selection:text-foreground flex min-h-svh flex-col selection:bg-[#f3e2a9] selection:text-[#242722]"
   >
     <slot />
     <script>

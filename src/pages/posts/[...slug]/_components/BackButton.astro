@@ -11,13 +11,13 @@ const t = useTranslations(locale);
 
 {
   config.features.showBackButton && (
-    <div class="app-layout flex items-center justify-start">
+    <div class="mx-auto flex w-full max-w-[740px] items-center justify-start px-1">
       <LinkButton
         id="back-button"
         href={getRelativeLocaleUrl(locale, "")}
-        class="focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2"
+        class="focus-outline text-muted-foreground hover:text-accent mt-5 mb-3 text-xs transition-colors"
       >
-        <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
+        <IconChevronLeft class="mr-0.5 inline-block size-4 rtl:rotate-180" />
         <span>{t.post.goBack}</span>
       </LinkButton>
     </div>

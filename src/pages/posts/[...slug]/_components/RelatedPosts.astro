@@ -16,10 +16,12 @@ const allPosts = getSortedPosts(await getCollection("posts"));
 const currentTags = new Set(current.data.tags);
 
 const related = allPosts
-  .filter(post => post.id !== current.id)
-  .map(post => {
+  .filter((post) => post.id !== current.id)
+  .map((post) => {
     const sameCategory = post.data.category === current.data.category;
-    const sharedTags = post.data.tags.filter(tag => currentTags.has(tag)).length;
+    const sharedTags = post.data.tags.filter((tag) =>
+      currentTags.has(tag),
+    ).length;
     const score = (sameCategory ? 10 : 0) + sharedTags;
     return { post, score };
   })
@@ -32,15 +34,19 @@ const related = allPosts
 {
   related.length > 0 && (
     <section class="my-8" aria-label="相关阅读">
-      <h2 class="text-lg font-semibold">相关阅读</h2>
+      <h2 class="border-accent-line text-ink-strong border-l-[3.5px] pl-3 text-[16px] leading-[1.35] font-bold">
+        相关阅读
+      </h2>
       <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {related.map(({ id, data, filePath }) => (
-          <li class="border-border hover:border-accent rounded-lg border p-4 transition-colors">
+          <li class="border-border bg-paper-soft hover:border-accent/50 group rounded-xl border p-4 transition-colors">
             <a
               href={getPostUrl(id, filePath, locale)}
-              class="text-accent decoration-dashed underline-offset-4 hover:underline"
+              class="text-ink-strong group-hover:text-accent no-underline transition-colors"
             >
-              <h3 class="line-clamp-2 text-base font-medium">{data.title}</h3>
+              <h3 class="line-clamp-2 text-[14.5px] leading-snug font-semibold">
+                {data.title}
+              </h3>
             </a>
             <Datetime
               class="mt-2"

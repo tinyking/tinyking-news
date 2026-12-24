@@ -23,8 +23,8 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
-const categoryEntries = CATEGORIES.filter(category =>
-  sortedPosts.some(({ data }) => data.category === category.slug)
+const categoryEntries = CATEGORIES.filter((category) =>
+  sortedPosts.some(({ data }) => data.category === category.slug),
 );
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
@@ -37,17 +37,22 @@ const homePath = getRelativeLocaleUrl(locale, "");
     data-home-path={homePath}
     class="app-layout my-1"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="mt-4 mb-2 inline-block text-4xl font-bold sm:mt-8 sm:text-5xl">
-        {config.site.title}
+    <section id="hero" class="border-border border-b pt-10 pb-8">
+      <p class="text-accent mb-2 text-[11.5px] font-semibold tracking-[0.6px]">
+        成长 · AI · 技术 · 职场 · 思考
+      </p>
+      <h1
+        class="text-ink-strong mt-1 mb-3 text-[30px] font-extrabold tracking-[-0.5px] sm:text-[36px]"
+      >
+        执笔为语，心落成霖
       </h1>
 
       <p
-        class="border-accent text-accent mt-2 border-s-2 ps-3 text-xl font-medium sm:text-2xl"
+        class="text-accent border-accent-line mt-3 border-l-[3.5px] ps-3 text-[16px] font-semibold sm:text-[18px]"
       >
-        执笔为语，心落成霖
+        语霖｜人生 Debug
       </p>
-      <p class="mt-3">
+      <p class="text-muted-foreground mt-3 text-[14.5px] leading-[1.85]">
         40岁程序员 / 技术管理。用代码思维 Debug
         人生：技术债、单点故障、灰度发布。公众号「爱语霖爱生活」。
       </p>
@@ -55,19 +60,17 @@ const homePath = getRelativeLocaleUrl(locale, "");
       <a
         target="_blank"
         href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="text-muted-foreground hover:text-accent mt-4 inline-flex items-center gap-1.5 text-sm transition-colors"
+        class="text-muted-foreground hover:text-accent mt-4 inline-flex items-center gap-1.5 text-xs transition-colors"
         aria-label="RSS Feed"
         title="RSS Feed"
       >
-        <IconRss width={16} height={16} class="stroke-accent stroke-2" />
-        <span>RSS</span>
+        <IconRss width={14} height={14} class="stroke-accent stroke-2" />
+        <span>RSS 订阅</span>
       </a>
       {
         socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
+          <div class="text-muted-foreground mt-3 flex items-center gap-2 text-xs max-sm:flex-col max-sm:items-start">
+            <span class="whitespace-nowrap">{t.home.socialLinks}:</span>
             <Socials />
           </div>
         )
@@ -79,21 +82,23 @@ const homePath = getRelativeLocaleUrl(locale, "");
         <section
           id="categories"
           class:list={[
-            "pt-12 pb-6",
+            "pt-10 pb-7",
             {
               "border-border border-b":
                 featuredPosts.length > 0 || recentPosts.length > 0,
             },
           ]}
         >
-          <h2 class="text-xl font-semibold">栏目</h2>
-          <ul class="mt-4 flex flex-wrap gap-3">
+          <h2 class="border-accent-line text-ink-strong border-l-[3.5px] pl-3 text-[18px] leading-[1.35] font-bold tracking-[0.2px]">
+            栏目
+          </h2>
+          <ul class="mt-4 flex flex-wrap gap-2.5">
             {categoryEntries.map(({ slug, name, desc }) => (
               <li>
                 <a
                   href={getRelativeLocaleUrl(locale, slug)}
                   title={desc}
-                  class="border-border text-foreground hover:text-accent hover:border-accent rounded-md border px-3 py-1.5 transition-colors"
+                  class="border-border bg-paper text-foreground hover:border-accent hover:text-accent rounded-lg border px-3.5 py-1.5 text-[13px] font-medium transition-colors"
                 >
                   {name}
                 </a>
@@ -106,18 +111,12 @@ const homePath = getRelativeLocaleUrl(locale, "");
 
     {
       featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-xl font-semibold">
+        <section id="featured" class="pt-10 pb-4">
+          <h2 class="border-accent-line text-ink-strong border-l-[3.5px] pl-3 text-[18px] leading-[1.35] font-bold tracking-[0.2px]">
             {t.home.featured}
           </h2>
-          <ul>
-            {featuredPosts.map(data => (
+          <ul class="mt-4 flex flex-col gap-4">
+            {featuredPosts.map((data) => (
               <Card variant="h3" {...data} />
             ))}
           </ul>
@@ -127,12 +126,12 @@ const homePath = getRelativeLocaleUrl(locale, "");
 
     {
       recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-xl font-semibold">
+        <section id="recent-posts" class="pt-8 pb-6">
+          <h2 class="border-accent-line text-ink-strong border-l-[3.5px] pl-3 text-[18px] leading-[1.35] font-bold tracking-[0.2px]">
             {t.home.recentPosts}
           </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+          <ul class="mt-4 flex flex-col gap-4">
+            {recentPosts.slice(0, postsConfig.perIndex).map((data) => (
               <Card variant="h3" {...data} />
             ))}
           </ul>
@@ -141,9 +140,12 @@ const homePath = getRelativeLocaleUrl(locale, "");
     }
 
     <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+      <LinkButton
+        href={getRelativeLocaleUrl(locale, "posts")}
+        class="border-border bg-paper text-foreground hover:border-accent hover:text-accent shadow-paper rounded-lg border px-4 py-2 text-[13px] font-medium transition-colors"
+      >
         {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
+        <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
       </LinkButton>
     </div>
   </main>

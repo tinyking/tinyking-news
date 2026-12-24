@@ -1,35 +1,81 @@
 /* Register design tokens for Tailwind v4 */
 @theme inline {
   --color-background: var(--background);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
   --color-foreground: var(--foreground);
+  --color-ink-strong: var(--ink-strong);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-noto-sans-sc);
+  --color-border-soft: var(--border-soft);
+  --font-app: var(--font-app-stack);
   --font-mono: var(--font-google-sans-code);
 }
 
-/* Light theme values */
+/* Light theme values — warm paper + forest green (LiveNotes) */
 :root,
 [data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #1f2733;
-  --accent: #0a6cac;
+  --background: #f5f3ed;
+  --paper: #fcfbf8;
+  --paper-soft: #f8f7f2;
+  --foreground: #353932;
+  --ink-strong: #1f231e;
+  --accent: #2f6f53;
   --accent-foreground: #ffffff;
-  --muted: #e9eaee;
-  --muted-foreground: #5b6472;
-  --border: #e6e7ea;
+  --accent-soft: #eaf2ed;
+  --accent-line: #3b7d5e;
+  --muted: #efede6;
+  --muted-foreground: #5e625a;
+  --border: #e7e4dc;
+  --border-soft: #efece5;
+  --code-bg: #f6f5f0;
+  --topbar-bg: #f8f7f3;
+  --shadow-card:
+    0 1px 2px rgba(30, 35, 25, 0.04), 0 2px 8px rgba(30, 35, 25, 0.03);
+  --shadow-card-hover:
+    0 6px 24px rgba(30, 35, 25, 0.08), 0 2px 6px rgba(30, 35, 25, 0.04);
+  --font-app-stack:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    var(--font-noto-sans-sc, "Noto Sans SC"), "Microsoft YaHei", sans-serif;
+
+  /* Callout accent colors tuned to the forest-green palette */
+  --callout-note-color-light: rgb(47, 111, 83);
+  --callout-info-color-light: rgb(47, 111, 83);
+  --callout-todo-color-light: rgb(47, 111, 83);
+  --callout-abstract-color-light: rgb(59, 125, 94);
+  --callout-summary-color-light: rgb(59, 125, 94);
+  --callout-tldr-color-light: rgb(59, 125, 94);
+  --callout-tip-color-light: rgb(59, 125, 94);
+  --callout-hint-color-light: rgb(59, 125, 94);
+  --callout-important-color-light: rgb(59, 125, 94);
 }
 
-/* Dark theme values */
+/* Dark theme values — warm ink-green night */
 [data-theme="dark"] {
-  --background: #1c2333;
-  --foreground: #e8ecf4;
-  --accent: #4ea3e6;
-  --accent-foreground: #0b1420;
-  --muted: #2a3450;
-  --muted-foreground: #a6b1c6;
-  --border: #2c3550;
+  --background: #1b1f1b;
+  --paper: #232823;
+  --paper-soft: #282e28;
+  --foreground: #d5d8cf;
+  --ink-strong: #eceee7;
+  --accent: #7cb896;
+  --accent-foreground: #152119;
+  --accent-soft: rgba(124, 184, 150, 0.14);
+  --accent-line: #5a9c79;
+  --muted: #2e342e;
+  --muted-foreground: #9aa295;
+  --border: #343b34;
+  --border-soft: #2c322c;
+  --code-bg: #1f241f;
+  --topbar-bg: #1b1f1b;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 6px 24px rgba(0, 0, 0, 0.3);
+
+  --callout-note-color-dark: rgb(124, 184, 150);
+  --callout-info-color-dark: rgb(124, 184, 150);
+  --callout-todo-color-dark: rgb(124, 184, 150);
 }

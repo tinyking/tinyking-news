@@ -20,7 +20,7 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
   return tags.flatMap(({ tag, tagName }) => {
     const tagPosts = getSortedPosts(
-      posts.filter(({ data }) => slugifyAll(data.tags).includes(tag))
+      posts.filter(({ data }) => slugifyAll(data.tags).includes(tag)),
     );
 
     return paginate(tagPosts, {
@@ -46,12 +46,8 @@ const t = useTranslations(locale);
     pageTitle={`${t.pages.tagTitle}: ${tagName}`}
     pageDesc={`${t.pages.tagDesc} "${tagName}".`}
   >
-    <ul>
-      {
-        page.data.map(data => (
-          <Card {...data} />
-        ))
-      }
+    <ul class="mt-4 flex flex-col gap-4">
+      {page.data.map((data) => <Card {...data} />)}
     </ul>
   </Main>
 
